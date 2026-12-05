@@ -18,9 +18,8 @@ public class BankAccounts {
     /**
      * Account nickname
      */
-    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("name")
-    private JsonNullable<String> name;
+    private String name;
 
     /**
      * Type of bank account
@@ -62,7 +61,7 @@ public class BankAccounts {
 
     @JsonCreator
     public BankAccounts(
-            @JsonProperty("name") JsonNullable<String> name,
+            @JsonProperty("name") String name,
             @JsonProperty("account_type") AccountType accountType,
             @JsonProperty("routing_number") String routingNumber,
             @JsonProperty("account_number") String accountNumber,
@@ -86,12 +85,13 @@ public class BankAccounts {
     }
     
     public BankAccounts(
+            String name,
             AccountType accountType,
             String routingNumber,
             String accountNumber,
             PostV1CompaniesCompanyIdPeopleBatchesType type,
             PostV1CompaniesCompanyIdPeopleBatchesSplitBy splitBy) {
-        this(JsonNullable.undefined(), accountType, routingNumber,
+        this(name, accountType, routingNumber,
             accountNumber, type, splitBy,
             JsonNullable.undefined());
     }
@@ -100,7 +100,7 @@ public class BankAccounts {
      * Account nickname
      */
     @JsonIgnore
-    public JsonNullable<String> name() {
+    public String name() {
         return name;
     }
 
@@ -162,15 +162,6 @@ public class BankAccounts {
      * Account nickname
      */
     public BankAccounts withName(String name) {
-        Utils.checkNotNull(name, "name");
-        this.name = JsonNullable.of(name);
-        return this;
-    }
-
-    /**
-     * Account nickname
-     */
-    public BankAccounts withName(JsonNullable<String> name) {
         Utils.checkNotNull(name, "name");
         this.name = name;
         return this;
@@ -282,7 +273,7 @@ public class BankAccounts {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private JsonNullable<String> name = JsonNullable.undefined();
+        private String name;
 
         private AccountType accountType;
 
@@ -305,15 +296,6 @@ public class BankAccounts {
          * Account nickname
          */
         public Builder name(String name) {
-            Utils.checkNotNull(name, "name");
-            this.name = JsonNullable.of(name);
-            return this;
-        }
-
-        /**
-         * Account nickname
-         */
-        public Builder name(JsonNullable<String> name) {
             Utils.checkNotNull(name, "name");
             this.name = name;
             return this;
