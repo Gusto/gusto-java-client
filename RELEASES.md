@@ -15,3 +15,11 @@ Based on:
 - Speakeasy CLI 1.768.2 (2.889.1) https://github.com/speakeasy-api/speakeasy
 ### Generated
 - [java v0.0.1] gusto_embedded_v_2026_06_15
+
+## 2026-12-12 00:21:52
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.3 (2.973.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.1.0] gusto_embedded_v_2025_11_15
