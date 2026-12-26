@@ -75,6 +75,14 @@ public class FederalTaxDetailsUpdate {
     @JsonProperty("taxable_as_scorp")
     private Optional<Boolean> taxableAsScorp;
 
+    /**
+     * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+     * company has finished onboarding. Omit to leave the stored PIN unchanged.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("ssa_employer_pin")
+    private Optional<String> ssaEmployerPin;
+
     @JsonCreator
     public FederalTaxDetailsUpdate(
             @JsonProperty("version") String version,
@@ -82,25 +90,29 @@ public class FederalTaxDetailsUpdate {
             @JsonProperty("ein") Optional<String> ein,
             @JsonProperty("tax_payer_type") Optional<? extends FederalTaxDetailsUpdateTaxPayerType> taxPayerType,
             @JsonProperty("filing_form") Optional<? extends FederalTaxDetailsUpdateFilingForm> filingForm,
-            @JsonProperty("taxable_as_scorp") Optional<Boolean> taxableAsScorp) {
+            @JsonProperty("taxable_as_scorp") Optional<Boolean> taxableAsScorp,
+            @JsonProperty("ssa_employer_pin") Optional<String> ssaEmployerPin) {
         Utils.checkNotNull(version, "version");
         Utils.checkNotNull(legalName, "legalName");
         Utils.checkNotNull(ein, "ein");
         Utils.checkNotNull(taxPayerType, "taxPayerType");
         Utils.checkNotNull(filingForm, "filingForm");
         Utils.checkNotNull(taxableAsScorp, "taxableAsScorp");
+        Utils.checkNotNull(ssaEmployerPin, "ssaEmployerPin");
         this.version = version;
         this.legalName = legalName;
         this.ein = ein;
         this.taxPayerType = taxPayerType;
         this.filingForm = filingForm;
         this.taxableAsScorp = taxableAsScorp;
+        this.ssaEmployerPin = ssaEmployerPin;
     }
     
     public FederalTaxDetailsUpdate(
             String version) {
         this(version, Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -168,6 +180,15 @@ public class FederalTaxDetailsUpdate {
     @JsonIgnore
     public Optional<Boolean> taxableAsScorp() {
         return taxableAsScorp;
+    }
+
+    /**
+     * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+     * company has finished onboarding. Omit to leave the stored PIN unchanged.
+     */
+    @JsonIgnore
+    public Optional<String> ssaEmployerPin() {
+        return ssaEmployerPin;
     }
 
     public static Builder builder() {
@@ -311,6 +332,27 @@ public class FederalTaxDetailsUpdate {
         return this;
     }
 
+    /**
+     * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+     * company has finished onboarding. Omit to leave the stored PIN unchanged.
+     */
+    public FederalTaxDetailsUpdate withSsaEmployerPin(String ssaEmployerPin) {
+        Utils.checkNotNull(ssaEmployerPin, "ssaEmployerPin");
+        this.ssaEmployerPin = Optional.ofNullable(ssaEmployerPin);
+        return this;
+    }
+
+
+    /**
+     * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+     * company has finished onboarding. Omit to leave the stored PIN unchanged.
+     */
+    public FederalTaxDetailsUpdate withSsaEmployerPin(Optional<String> ssaEmployerPin) {
+        Utils.checkNotNull(ssaEmployerPin, "ssaEmployerPin");
+        this.ssaEmployerPin = ssaEmployerPin;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -326,14 +368,16 @@ public class FederalTaxDetailsUpdate {
             Utils.enhancedDeepEquals(this.ein, other.ein) &&
             Utils.enhancedDeepEquals(this.taxPayerType, other.taxPayerType) &&
             Utils.enhancedDeepEquals(this.filingForm, other.filingForm) &&
-            Utils.enhancedDeepEquals(this.taxableAsScorp, other.taxableAsScorp);
+            Utils.enhancedDeepEquals(this.taxableAsScorp, other.taxableAsScorp) &&
+            Utils.enhancedDeepEquals(this.ssaEmployerPin, other.ssaEmployerPin);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             version, legalName, ein,
-            taxPayerType, filingForm, taxableAsScorp);
+            taxPayerType, filingForm, taxableAsScorp,
+            ssaEmployerPin);
     }
     
     @Override
@@ -344,7 +388,8 @@ public class FederalTaxDetailsUpdate {
                 "ein", ein,
                 "taxPayerType", taxPayerType,
                 "filingForm", filingForm,
-                "taxableAsScorp", taxableAsScorp);
+                "taxableAsScorp", taxableAsScorp,
+                "ssaEmployerPin", ssaEmployerPin);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -361,6 +406,8 @@ public class FederalTaxDetailsUpdate {
         private Optional<? extends FederalTaxDetailsUpdateFilingForm> filingForm = Optional.empty();
 
         private Optional<Boolean> taxableAsScorp = Optional.empty();
+
+        private Optional<String> ssaEmployerPin = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -503,11 +550,33 @@ public class FederalTaxDetailsUpdate {
             return this;
         }
 
+
+        /**
+         * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+         * company has finished onboarding. Omit to leave the stored PIN unchanged.
+         */
+        public Builder ssaEmployerPin(String ssaEmployerPin) {
+            Utils.checkNotNull(ssaEmployerPin, "ssaEmployerPin");
+            this.ssaEmployerPin = Optional.ofNullable(ssaEmployerPin);
+            return this;
+        }
+
+        /**
+         * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the
+         * company has finished onboarding. Omit to leave the stored PIN unchanged.
+         */
+        public Builder ssaEmployerPin(Optional<String> ssaEmployerPin) {
+            Utils.checkNotNull(ssaEmployerPin, "ssaEmployerPin");
+            this.ssaEmployerPin = ssaEmployerPin;
+            return this;
+        }
+
         public FederalTaxDetailsUpdate build() {
 
             return new FederalTaxDetailsUpdate(
                 version, legalName, ein,
-                taxPayerType, filingForm, taxableAsScorp);
+                taxPayerType, filingForm, taxableAsScorp,
+                ssaEmployerPin);
         }
 
     }

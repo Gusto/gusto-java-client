@@ -110,6 +110,21 @@ public class FederalTaxDetails {
     @JsonProperty("deposit_schedule")
     private Optional<String> depositSchedule;
 
+    /**
+     * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("has_ssa_employer_pin")
+    private Optional<Boolean> hasSsaEmployerPin;
+
+    /**
+     * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+     * that include ssa_employer_pin are rejected.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("ssa_employer_pin_collectable")
+    private Optional<Boolean> ssaEmployerPinCollectable;
+
     @JsonCreator
     public FederalTaxDetails(
             @JsonProperty("version") Optional<String> version,
@@ -121,7 +136,9 @@ public class FederalTaxDetails {
             @JsonProperty("ein_verification") Optional<? extends EinVerification> einVerification,
             @JsonProperty("legal_name") Optional<String> legalName,
             @JsonProperty("effective_date") Optional<String> effectiveDate,
-            @JsonProperty("deposit_schedule") Optional<String> depositSchedule) {
+            @JsonProperty("deposit_schedule") Optional<String> depositSchedule,
+            @JsonProperty("has_ssa_employer_pin") Optional<Boolean> hasSsaEmployerPin,
+            @JsonProperty("ssa_employer_pin_collectable") Optional<Boolean> ssaEmployerPinCollectable) {
         Utils.checkNotNull(version, "version");
         Utils.checkNotNull(taxPayerType, "taxPayerType");
         Utils.checkNotNull(taxableAsScorp, "taxableAsScorp");
@@ -132,6 +149,8 @@ public class FederalTaxDetails {
         Utils.checkNotNull(legalName, "legalName");
         Utils.checkNotNull(effectiveDate, "effectiveDate");
         Utils.checkNotNull(depositSchedule, "depositSchedule");
+        Utils.checkNotNull(hasSsaEmployerPin, "hasSsaEmployerPin");
+        Utils.checkNotNull(ssaEmployerPinCollectable, "ssaEmployerPinCollectable");
         this.version = version;
         this.taxPayerType = taxPayerType;
         this.taxableAsScorp = taxableAsScorp;
@@ -142,13 +161,15 @@ public class FederalTaxDetails {
         this.legalName = legalName;
         this.effectiveDate = effectiveDate;
         this.depositSchedule = depositSchedule;
+        this.hasSsaEmployerPin = hasSsaEmployerPin;
+        this.ssaEmployerPinCollectable = ssaEmployerPinCollectable;
     }
     
     public FederalTaxDetails() {
         this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -254,6 +275,23 @@ public class FederalTaxDetails {
     @JsonIgnore
     public Optional<String> depositSchedule() {
         return depositSchedule;
+    }
+
+    /**
+     * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+     */
+    @JsonIgnore
+    public Optional<Boolean> hasSsaEmployerPin() {
+        return hasSsaEmployerPin;
+    }
+
+    /**
+     * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+     * that include ssa_employer_pin are rejected.
+     */
+    @JsonIgnore
+    public Optional<Boolean> ssaEmployerPinCollectable() {
+        return ssaEmployerPinCollectable;
     }
 
     public static Builder builder() {
@@ -494,6 +532,46 @@ public class FederalTaxDetails {
         return this;
     }
 
+    /**
+     * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+     */
+    public FederalTaxDetails withHasSsaEmployerPin(boolean hasSsaEmployerPin) {
+        Utils.checkNotNull(hasSsaEmployerPin, "hasSsaEmployerPin");
+        this.hasSsaEmployerPin = Optional.ofNullable(hasSsaEmployerPin);
+        return this;
+    }
+
+
+    /**
+     * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+     */
+    public FederalTaxDetails withHasSsaEmployerPin(Optional<Boolean> hasSsaEmployerPin) {
+        Utils.checkNotNull(hasSsaEmployerPin, "hasSsaEmployerPin");
+        this.hasSsaEmployerPin = hasSsaEmployerPin;
+        return this;
+    }
+
+    /**
+     * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+     * that include ssa_employer_pin are rejected.
+     */
+    public FederalTaxDetails withSsaEmployerPinCollectable(boolean ssaEmployerPinCollectable) {
+        Utils.checkNotNull(ssaEmployerPinCollectable, "ssaEmployerPinCollectable");
+        this.ssaEmployerPinCollectable = Optional.ofNullable(ssaEmployerPinCollectable);
+        return this;
+    }
+
+
+    /**
+     * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+     * that include ssa_employer_pin are rejected.
+     */
+    public FederalTaxDetails withSsaEmployerPinCollectable(Optional<Boolean> ssaEmployerPinCollectable) {
+        Utils.checkNotNull(ssaEmployerPinCollectable, "ssaEmployerPinCollectable");
+        this.ssaEmployerPinCollectable = ssaEmployerPinCollectable;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -513,7 +591,9 @@ public class FederalTaxDetails {
             Utils.enhancedDeepEquals(this.einVerification, other.einVerification) &&
             Utils.enhancedDeepEquals(this.legalName, other.legalName) &&
             Utils.enhancedDeepEquals(this.effectiveDate, other.effectiveDate) &&
-            Utils.enhancedDeepEquals(this.depositSchedule, other.depositSchedule);
+            Utils.enhancedDeepEquals(this.depositSchedule, other.depositSchedule) &&
+            Utils.enhancedDeepEquals(this.hasSsaEmployerPin, other.hasSsaEmployerPin) &&
+            Utils.enhancedDeepEquals(this.ssaEmployerPinCollectable, other.ssaEmployerPinCollectable);
     }
     
     @Override
@@ -522,7 +602,7 @@ public class FederalTaxDetails {
             version, taxPayerType, taxableAsScorp,
             filingForm, hasEin, einVerified,
             einVerification, legalName, effectiveDate,
-            depositSchedule);
+            depositSchedule, hasSsaEmployerPin, ssaEmployerPinCollectable);
     }
     
     @Override
@@ -537,7 +617,9 @@ public class FederalTaxDetails {
                 "einVerification", einVerification,
                 "legalName", legalName,
                 "effectiveDate", effectiveDate,
-                "depositSchedule", depositSchedule);
+                "depositSchedule", depositSchedule,
+                "hasSsaEmployerPin", hasSsaEmployerPin,
+                "ssaEmployerPinCollectable", ssaEmployerPinCollectable);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -562,6 +644,10 @@ public class FederalTaxDetails {
         private Optional<String> effectiveDate = Optional.empty();
 
         private Optional<String> depositSchedule = Optional.empty();
+
+        private Optional<Boolean> hasSsaEmployerPin = Optional.empty();
+
+        private Optional<Boolean> ssaEmployerPinCollectable = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -801,13 +887,53 @@ public class FederalTaxDetails {
             return this;
         }
 
+
+        /**
+         * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+         */
+        public Builder hasSsaEmployerPin(boolean hasSsaEmployerPin) {
+            Utils.checkNotNull(hasSsaEmployerPin, "hasSsaEmployerPin");
+            this.hasSsaEmployerPin = Optional.ofNullable(hasSsaEmployerPin);
+            return this;
+        }
+
+        /**
+         * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+         */
+        public Builder hasSsaEmployerPin(Optional<Boolean> hasSsaEmployerPin) {
+            Utils.checkNotNull(hasSsaEmployerPin, "hasSsaEmployerPin");
+            this.hasSsaEmployerPin = hasSsaEmployerPin;
+            return this;
+        }
+
+
+        /**
+         * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+         * that include ssa_employer_pin are rejected.
+         */
+        public Builder ssaEmployerPinCollectable(boolean ssaEmployerPinCollectable) {
+            Utils.checkNotNull(ssaEmployerPinCollectable, "ssaEmployerPinCollectable");
+            this.ssaEmployerPinCollectable = Optional.ofNullable(ssaEmployerPinCollectable);
+            return this;
+        }
+
+        /**
+         * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests
+         * that include ssa_employer_pin are rejected.
+         */
+        public Builder ssaEmployerPinCollectable(Optional<Boolean> ssaEmployerPinCollectable) {
+            Utils.checkNotNull(ssaEmployerPinCollectable, "ssaEmployerPinCollectable");
+            this.ssaEmployerPinCollectable = ssaEmployerPinCollectable;
+            return this;
+        }
+
         public FederalTaxDetails build() {
 
             return new FederalTaxDetails(
                 version, taxPayerType, taxableAsScorp,
                 filingForm, hasEin, einVerified,
                 einVerification, legalName, effectiveDate,
-                depositSchedule);
+                depositSchedule, hasSsaEmployerPin, ssaEmployerPinCollectable);
         }
 
     }

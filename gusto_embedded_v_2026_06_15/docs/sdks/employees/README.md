@@ -44,8 +44,8 @@ public class Application {
             .build();
 
         GetV1EmployeesEmployeeIdCustomFieldsResponse res = sdk.employees().getCustomFields()
-                .employeeId("<id>")
                 .xGustoAPIVersion(GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion.TWO_THOUSAND_AND_TWENTY_SIX_MINUS06_MINUS15)
+                .employeeId("<id>")
                 .call();
 
         if (res.employeeCustomFieldList().isPresent()) {
@@ -59,10 +59,10 @@ public class Application {
 
 | Parameter                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xGustoAPIVersion`                                                                                                                                                                                                           | [Optional\<GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion>](../../models/operations/GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion.md)                                                               | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
 | `employeeId`                                                                                                                                                                                                                 | *String*                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the employee                                                                                                                                                                                                     |
 | `page`                                                                                                                                                                                                                       | *Optional\<Long>*                                                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                           | The page that is requested. When unspecified, will load all objects unless endpoint forces pagination.                                                                                                                       |
 | `per`                                                                                                                                                                                                                        | *Optional\<Long>*                                                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                           | Number of objects per page. For majority of endpoints will default to 25                                                                                                                                                     |
-| `xGustoAPIVersion`                                                                                                                                                                                                           | [Optional\<GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion>](../../models/operations/GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion.md)                                                               | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
 
 ### Response
 
@@ -208,6 +208,8 @@ Get an employee.
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -235,8 +237,8 @@ public class Application {
                 .employeeId("<id>")
                 .call();
 
-        if (res.employee().isPresent()) {
-            System.out.println(res.employee().get());
+        if (res.employeeShow().isPresent()) {
+            System.out.println(res.employeeShow().get());
         }
     }
 }
@@ -264,6 +266,10 @@ public class Application {
 ## update
 
 Update an employee.
+
+Note: An employee-resource access token cannot change the SSN of an employee who has finished onboarding. A request with a different `ssn` returns 422 on `ssn` and saves nothing. Use a company-resource access token to change an onboarded employee's SSN.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:write`
 
@@ -393,6 +399,8 @@ Get all of the employees, onboarding, active and terminated, for a given company
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -451,6 +459,8 @@ public class Application {
 ## create
 
 Create an employee.
+
+        Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 
@@ -734,6 +744,8 @@ public class Application {
 ## createHistorical
 
 Create a historical employee, an employee that was previously dismissed from the company in the current year.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 

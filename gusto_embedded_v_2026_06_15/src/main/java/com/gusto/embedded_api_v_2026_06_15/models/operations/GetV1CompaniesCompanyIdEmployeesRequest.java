@@ -92,6 +92,15 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
     private Optional<Boolean> terminatedToday;
 
     /**
+     * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+     * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+     * 
+     * <p>Requires `compensations:read` scope.
+     */
+    @SpeakeasyMetadata("queryParam:style=form,explode=true,name=flsa_status")
+    private Optional<? extends List<QueryParamFlsaStatus>> flsaStatus;
+
+    /**
      * Optional subset of employees to fetch.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=false,name=uuids")
@@ -123,6 +132,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
             Optional<Boolean> onboardedActive,
             Optional<Boolean> terminated,
             Optional<Boolean> terminatedToday,
+            Optional<? extends List<QueryParamFlsaStatus>> flsaStatus,
             Optional<? extends List<String>> uuids,
             Optional<Long> page,
             Optional<Long> per) {
@@ -137,6 +147,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
         Utils.checkNotNull(onboardedActive, "onboardedActive");
         Utils.checkNotNull(terminated, "terminated");
         Utils.checkNotNull(terminatedToday, "terminatedToday");
+        Utils.checkNotNull(flsaStatus, "flsaStatus");
         Utils.checkNotNull(uuids, "uuids");
         Utils.checkNotNull(page, "page");
         Utils.checkNotNull(per, "per");
@@ -151,6 +162,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
         this.onboardedActive = onboardedActive;
         this.terminated = terminated;
         this.terminatedToday = terminatedToday;
+        this.flsaStatus = flsaStatus;
         this.uuids = uuids;
         this.page = page;
         this.per = per;
@@ -162,7 +174,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -259,6 +271,18 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
     @JsonIgnore
     public Optional<Boolean> terminatedToday() {
         return terminatedToday;
+    }
+
+    /**
+     * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+     * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+     * 
+     * <p>Requires `compensations:read` scope.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<QueryParamFlsaStatus>> flsaStatus() {
+        return (Optional<List<QueryParamFlsaStatus>>) flsaStatus;
     }
 
     /**
@@ -504,6 +528,31 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
     }
 
     /**
+     * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+     * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+     * 
+     * <p>Requires `compensations:read` scope.
+     */
+    public GetV1CompaniesCompanyIdEmployeesRequest withFlsaStatus(List<QueryParamFlsaStatus> flsaStatus) {
+        Utils.checkNotNull(flsaStatus, "flsaStatus");
+        this.flsaStatus = Optional.ofNullable(flsaStatus);
+        return this;
+    }
+
+
+    /**
+     * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+     * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+     * 
+     * <p>Requires `compensations:read` scope.
+     */
+    public GetV1CompaniesCompanyIdEmployeesRequest withFlsaStatus(Optional<? extends List<QueryParamFlsaStatus>> flsaStatus) {
+        Utils.checkNotNull(flsaStatus, "flsaStatus");
+        this.flsaStatus = flsaStatus;
+        return this;
+    }
+
+    /**
      * Optional subset of employees to fetch.
      */
     public GetV1CompaniesCompanyIdEmployeesRequest withUuids(List<String> uuids) {
@@ -583,6 +632,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
             Utils.enhancedDeepEquals(this.onboardedActive, other.onboardedActive) &&
             Utils.enhancedDeepEquals(this.terminated, other.terminated) &&
             Utils.enhancedDeepEquals(this.terminatedToday, other.terminatedToday) &&
+            Utils.enhancedDeepEquals(this.flsaStatus, other.flsaStatus) &&
             Utils.enhancedDeepEquals(this.uuids, other.uuids) &&
             Utils.enhancedDeepEquals(this.page, other.page) &&
             Utils.enhancedDeepEquals(this.per, other.per);
@@ -594,8 +644,8 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
             xGustoAPIVersion, companyId, locationUuid,
             payrollUuid, searchTerm, sortBy,
             include, onboarded, onboardedActive,
-            terminated, terminatedToday, uuids,
-            page, per);
+            terminated, terminatedToday, flsaStatus,
+            uuids, page, per);
     }
     
     @Override
@@ -612,6 +662,7 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
                 "onboardedActive", onboardedActive,
                 "terminated", terminated,
                 "terminatedToday", terminatedToday,
+                "flsaStatus", flsaStatus,
                 "uuids", uuids,
                 "page", page,
                 "per", per);
@@ -641,6 +692,8 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
         private Optional<Boolean> terminated = Optional.empty();
 
         private Optional<Boolean> terminatedToday = Optional.empty();
+
+        private Optional<? extends List<QueryParamFlsaStatus>> flsaStatus = Optional.empty();
 
         private Optional<? extends List<String>> uuids = Optional.empty();
 
@@ -866,6 +919,31 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
 
 
         /**
+         * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+         * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+         * 
+         * <p>Requires `compensations:read` scope.
+         */
+        public Builder flsaStatus(List<QueryParamFlsaStatus> flsaStatus) {
+            Utils.checkNotNull(flsaStatus, "flsaStatus");
+            this.flsaStatus = Optional.ofNullable(flsaStatus);
+            return this;
+        }
+
+        /**
+         * Filters employees whose current compensation has any of the given FLSA statuses. Send each value
+         * with the bracketed name (e.g. `flsa_status[]=Nonexempt&amp;flsa_status[]=Salaried Nonexempt`).
+         * 
+         * <p>Requires `compensations:read` scope.
+         */
+        public Builder flsaStatus(Optional<? extends List<QueryParamFlsaStatus>> flsaStatus) {
+            Utils.checkNotNull(flsaStatus, "flsaStatus");
+            this.flsaStatus = flsaStatus;
+            return this;
+        }
+
+
+        /**
          * Optional subset of employees to fetch.
          */
         public Builder uuids(List<String> uuids) {
@@ -932,8 +1010,8 @@ public class GetV1CompaniesCompanyIdEmployeesRequest {
                 xGustoAPIVersion, companyId, locationUuid,
                 payrollUuid, searchTerm, sortBy,
                 include, onboarded, onboardedActive,
-                terminated, terminatedToday, uuids,
-                page, per);
+                terminated, terminatedToday, flsaStatus,
+                uuids, page, per);
         }
 
 

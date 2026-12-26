@@ -24,9 +24,9 @@ public class JobsCreateRequestBody {
     /**
      * The job title.
      */
-    @JsonInclude(Include.ALWAYS)
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("title")
-    private Optional<String> title;
+    private JsonNullable<String> title;
 
     /**
      * The date when the employee was hired or rehired for the job.
@@ -60,7 +60,7 @@ public class JobsCreateRequestBody {
 
     @JsonCreator
     public JobsCreateRequestBody(
-            @JsonProperty("title") Optional<String> title,
+            @JsonProperty("title") JsonNullable<String> title,
             @JsonProperty("hire_date") String hireDate,
             @JsonProperty("two_percent_shareholder") Optional<Boolean> twoPercentShareholder,
             @JsonProperty("state_wc_covered") JsonNullable<Boolean> stateWcCovered,
@@ -79,7 +79,7 @@ public class JobsCreateRequestBody {
     
     public JobsCreateRequestBody(
             String hireDate) {
-        this(Optional.empty(), hireDate, Optional.empty(),
+        this(JsonNullable.undefined(), hireDate, Optional.empty(),
             JsonNullable.undefined(), JsonNullable.undefined());
     }
 
@@ -87,7 +87,7 @@ public class JobsCreateRequestBody {
      * The job title.
      */
     @JsonIgnore
-    public Optional<String> title() {
+    public JsonNullable<String> title() {
         return title;
     }
 
@@ -136,15 +136,14 @@ public class JobsCreateRequestBody {
      */
     public JobsCreateRequestBody withTitle(String title) {
         Utils.checkNotNull(title, "title");
-        this.title = Optional.ofNullable(title);
+        this.title = JsonNullable.of(title);
         return this;
     }
-
 
     /**
      * The job title.
      */
-    public JobsCreateRequestBody withTitle(Optional<String> title) {
+    public JobsCreateRequestBody withTitle(JsonNullable<String> title) {
         Utils.checkNotNull(title, "title");
         this.title = title;
         return this;
@@ -257,7 +256,7 @@ public class JobsCreateRequestBody {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private Optional<String> title = Optional.empty();
+        private JsonNullable<String> title = JsonNullable.undefined();
 
         private String hireDate;
 
@@ -277,14 +276,14 @@ public class JobsCreateRequestBody {
          */
         public Builder title(String title) {
             Utils.checkNotNull(title, "title");
-            this.title = Optional.ofNullable(title);
+            this.title = JsonNullable.of(title);
             return this;
         }
 
         /**
          * The job title.
          */
-        public Builder title(Optional<String> title) {
+        public Builder title(JsonNullable<String> title) {
             Utils.checkNotNull(title, "title");
             this.title = title;
             return this;

@@ -25,8 +25,9 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
     /**
      * Job title
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("title")
-    private String title;
+    private Optional<String> title;
 
     /**
      * The date when the employee was hired or rehired for the job.
@@ -60,7 +61,7 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
 
     @JsonCreator
     public PostV1CompaniesCompanyIdPeopleBatchesJob(
-            @JsonProperty("title") String title,
+            @JsonProperty("title") Optional<String> title,
             @JsonProperty("hire_date") LocalDate hireDate,
             @JsonProperty("two_percent_shareholder") Optional<Boolean> twoPercentShareholder,
             @JsonProperty("state_wc_covered") JsonNullable<Boolean> stateWcCovered,
@@ -78,9 +79,8 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
     }
     
     public PostV1CompaniesCompanyIdPeopleBatchesJob(
-            String title,
             LocalDate hireDate) {
-        this(title, hireDate, Optional.empty(),
+        this(Optional.empty(), hireDate, Optional.empty(),
             JsonNullable.undefined(), JsonNullable.undefined());
     }
 
@@ -88,7 +88,7 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
      * Job title
      */
     @JsonIgnore
-    public String title() {
+    public Optional<String> title() {
         return title;
     }
 
@@ -136,6 +136,16 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
      * Job title
      */
     public PostV1CompaniesCompanyIdPeopleBatchesJob withTitle(String title) {
+        Utils.checkNotNull(title, "title");
+        this.title = Optional.ofNullable(title);
+        return this;
+    }
+
+
+    /**
+     * Job title
+     */
+    public PostV1CompaniesCompanyIdPeopleBatchesJob withTitle(Optional<String> title) {
         Utils.checkNotNull(title, "title");
         this.title = title;
         return this;
@@ -248,7 +258,7 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String title;
+        private Optional<String> title = Optional.empty();
 
         private LocalDate hireDate;
 
@@ -267,6 +277,15 @@ public class PostV1CompaniesCompanyIdPeopleBatchesJob {
          * Job title
          */
         public Builder title(String title) {
+            Utils.checkNotNull(title, "title");
+            this.title = Optional.ofNullable(title);
+            return this;
+        }
+
+        /**
+         * Job title
+         */
+        public Builder title(Optional<String> title) {
             Utils.checkNotNull(title, "title");
             this.title = title;
             return this;
