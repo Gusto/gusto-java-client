@@ -34,8 +34,8 @@ public class Application {
             .build();
 
         GetV1CompanyIndustryResponse res = sdk.industrySelection().get()
-                .companyId("<id>")
                 .xGustoAPIVersion(GetV1CompanyIndustryHeaderXGustoAPIVersion.TWO_THOUSAND_AND_TWENTY_SIX_MINUS06_MINUS15)
+                .companyId("<id>")
                 .call();
 
         if (res.industry().isPresent()) {
@@ -49,8 +49,8 @@ public class Application {
 
 | Parameter                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `companyId`                                                                                                                                                                                                                  | *String*                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the company                                                                                                                                                                                                      |
 | `xGustoAPIVersion`                                                                                                                                                                                                           | [Optional\<GetV1CompanyIndustryHeaderXGustoAPIVersion>](../../models/operations/GetV1CompanyIndustryHeaderXGustoAPIVersion.md)                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
+| `companyId`                                                                                                                                                                                                                  | *String*                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the company                                                                                                                                                                                                      |
 
 ### Response
 
@@ -83,8 +83,7 @@ package hello.world;
 
 import com.gusto.embedded_api_v_2026_06_15.GustoEmbedded;
 import com.gusto.embedded_api_v_2026_06_15.models.components.CompanyIndustrySelectionRequiredBody;
-import com.gusto.embedded_api_v_2026_06_15.models.errors.NotFoundErrorObject;
-import com.gusto.embedded_api_v_2026_06_15.models.errors.UnprocessableEntityError;
+import com.gusto.embedded_api_v_2026_06_15.models.errors.*;
 import com.gusto.embedded_api_v_2026_06_15.models.operations.PutV1CompanyIndustryHeaderXGustoAPIVersion;
 import com.gusto.embedded_api_v_2026_06_15.models.operations.PutV1CompanyIndustryResponse;
 import java.lang.Exception;
@@ -92,15 +91,15 @@ import java.util.List;
 
 public class Application {
 
-    public static void main(String[] args) throws NotFoundErrorObject, UnprocessableEntityError, Exception {
+    public static void main(String[] args) throws NotFoundErrorObject, UnprocessableEntityError, ServiceUnavailableErrorObject, Exception {
 
         GustoEmbedded sdk = GustoEmbedded.builder()
                 .companyAccessAuth(System.getenv().getOrDefault("COMPANY_ACCESS_AUTH", ""))
             .build();
 
         PutV1CompanyIndustryResponse res = sdk.industrySelection().update()
-                .companyId("<id>")
                 .xGustoAPIVersion(PutV1CompanyIndustryHeaderXGustoAPIVersion.TWO_THOUSAND_AND_TWENTY_SIX_MINUS06_MINUS15)
+                .companyId("<id>")
                 .companyIndustrySelectionRequiredBody(CompanyIndustrySelectionRequiredBody.builder()
                     .naicsCode("611420")
                     .title("Computer Training")
@@ -120,8 +119,8 @@ public class Application {
 
 | Parameter                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `companyId`                                                                                                                                                                                                                  | *String*                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the company                                                                                                                                                                                                      |
 | `xGustoAPIVersion`                                                                                                                                                                                                           | [Optional\<PutV1CompanyIndustryHeaderXGustoAPIVersion>](../../models/operations/PutV1CompanyIndustryHeaderXGustoAPIVersion.md)                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                           | Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used. |
+| `companyId`                                                                                                                                                                                                                  | *String*                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                           | The UUID of the company                                                                                                                                                                                                      |
 | `companyIndustrySelectionRequiredBody`                                                                                                                                                                                       | [CompanyIndustrySelectionRequiredBody](../../models/components/CompanyIndustrySelectionRequiredBody.md)                                                                                                                      | :heavy_check_mark:                                                                                                                                                                                                           | N/A                                                                                                                                                                                                                          |
 
 ### Response
@@ -130,8 +129,9 @@ public class Application {
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| models/errors/NotFoundErrorObject      | 404                                    | application/json                       |
-| models/errors/UnprocessableEntityError | 422                                    | application/json                       |
-| models/errors/APIException             | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| models/errors/NotFoundErrorObject           | 404                                         | application/json                            |
+| models/errors/UnprocessableEntityError      | 422                                         | application/json                            |
+| models/errors/ServiceUnavailableErrorObject | 503                                         | application/json                            |
+| models/errors/APIException                  | 4XX, 5XX                                    | \*/\*                                       |

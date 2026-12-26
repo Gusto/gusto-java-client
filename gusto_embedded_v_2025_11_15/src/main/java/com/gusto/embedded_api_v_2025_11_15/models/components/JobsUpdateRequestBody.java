@@ -12,6 +12,8 @@ import com.gusto.embedded_api_v_2025_11_15.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.List;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -67,6 +69,20 @@ public class JobsUpdateRequestBody {
     @JsonProperty("state_wc_class_code")
     private JsonNullable<String> stateWcClassCode;
 
+    /**
+     * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+     * that takes effect on its effective date.
+     * 
+     * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+     * kept. All entries are written together, or none are.
+     * 
+     * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+     * (dates before 2026-01-01 count as 2026-01-01).
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("treasury_tipped_occupation_codes")
+    private Optional<? extends List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes;
+
     @JsonCreator
     public JobsUpdateRequestBody(
             @JsonProperty("version") String version,
@@ -74,25 +90,29 @@ public class JobsUpdateRequestBody {
             @JsonProperty("hire_date") Optional<String> hireDate,
             @JsonProperty("two_percent_shareholder") Optional<Boolean> twoPercentShareholder,
             @JsonProperty("state_wc_covered") JsonNullable<Boolean> stateWcCovered,
-            @JsonProperty("state_wc_class_code") JsonNullable<String> stateWcClassCode) {
+            @JsonProperty("state_wc_class_code") JsonNullable<String> stateWcClassCode,
+            @JsonProperty("treasury_tipped_occupation_codes") Optional<? extends List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes) {
         Utils.checkNotNull(version, "version");
         Utils.checkNotNull(title, "title");
         Utils.checkNotNull(hireDate, "hireDate");
         Utils.checkNotNull(twoPercentShareholder, "twoPercentShareholder");
         Utils.checkNotNull(stateWcCovered, "stateWcCovered");
         Utils.checkNotNull(stateWcClassCode, "stateWcClassCode");
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
         this.version = version;
         this.title = title;
         this.hireDate = hireDate;
         this.twoPercentShareholder = twoPercentShareholder;
         this.stateWcCovered = stateWcCovered;
         this.stateWcClassCode = stateWcClassCode;
+        this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
     }
     
     public JobsUpdateRequestBody(
             String version) {
         this(version, JsonNullable.undefined(), Optional.empty(),
-            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined());
+            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            Optional.empty());
     }
 
     /**
@@ -146,6 +166,22 @@ public class JobsUpdateRequestBody {
     @JsonIgnore
     public JsonNullable<String> stateWcClassCode() {
         return stateWcClassCode;
+    }
+
+    /**
+     * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+     * that takes effect on its effective date.
+     * 
+     * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+     * kept. All entries are written together, or none are.
+     * 
+     * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+     * (dates before 2026-01-01 count as 2026-01-01).
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes() {
+        return (Optional<List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>>) treasuryTippedOccupationCodes;
     }
 
     public static Builder builder() {
@@ -262,6 +298,39 @@ public class JobsUpdateRequestBody {
         return this;
     }
 
+    /**
+     * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+     * that takes effect on its effective date.
+     * 
+     * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+     * kept. All entries are written together, or none are.
+     * 
+     * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+     * (dates before 2026-01-01 count as 2026-01-01).
+     */
+    public JobsUpdateRequestBody withTreasuryTippedOccupationCodes(List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes> treasuryTippedOccupationCodes) {
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+        this.treasuryTippedOccupationCodes = Optional.ofNullable(treasuryTippedOccupationCodes);
+        return this;
+    }
+
+
+    /**
+     * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+     * that takes effect on its effective date.
+     * 
+     * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+     * kept. All entries are written together, or none are.
+     * 
+     * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+     * (dates before 2026-01-01 count as 2026-01-01).
+     */
+    public JobsUpdateRequestBody withTreasuryTippedOccupationCodes(Optional<? extends List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes) {
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+        this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -277,14 +346,16 @@ public class JobsUpdateRequestBody {
             Utils.enhancedDeepEquals(this.hireDate, other.hireDate) &&
             Utils.enhancedDeepEquals(this.twoPercentShareholder, other.twoPercentShareholder) &&
             Utils.enhancedDeepEquals(this.stateWcCovered, other.stateWcCovered) &&
-            Utils.enhancedDeepEquals(this.stateWcClassCode, other.stateWcClassCode);
+            Utils.enhancedDeepEquals(this.stateWcClassCode, other.stateWcClassCode) &&
+            Utils.enhancedDeepEquals(this.treasuryTippedOccupationCodes, other.treasuryTippedOccupationCodes);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             version, title, hireDate,
-            twoPercentShareholder, stateWcCovered, stateWcClassCode);
+            twoPercentShareholder, stateWcCovered, stateWcClassCode,
+            treasuryTippedOccupationCodes);
     }
     
     @Override
@@ -295,7 +366,8 @@ public class JobsUpdateRequestBody {
                 "hireDate", hireDate,
                 "twoPercentShareholder", twoPercentShareholder,
                 "stateWcCovered", stateWcCovered,
-                "stateWcClassCode", stateWcClassCode);
+                "stateWcClassCode", stateWcClassCode,
+                "treasuryTippedOccupationCodes", treasuryTippedOccupationCodes);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -312,6 +384,8 @@ public class JobsUpdateRequestBody {
         private JsonNullable<Boolean> stateWcCovered = JsonNullable.undefined();
 
         private JsonNullable<String> stateWcClassCode = JsonNullable.undefined();
+
+        private Optional<? extends List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -430,11 +504,45 @@ public class JobsUpdateRequestBody {
             return this;
         }
 
+
+        /**
+         * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+         * that takes effect on its effective date.
+         * 
+         * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+         * kept. All entries are written together, or none are.
+         * 
+         * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+         * (dates before 2026-01-01 count as 2026-01-01).
+         */
+        public Builder treasuryTippedOccupationCodes(List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes> treasuryTippedOccupationCodes) {
+            Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+            this.treasuryTippedOccupationCodes = Optional.ofNullable(treasuryTippedOccupationCodes);
+            return this;
+        }
+
+        /**
+         * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code
+         * that takes effect on its effective date.
+         * 
+         * <p>An entry on a date that already has a code replaces that code. Existing entries on other dates are
+         * kept. All entries are written together, or none are.
+         * 
+         * <p>At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422
+         * (dates before 2026-01-01 count as 2026-01-01).
+         */
+        public Builder treasuryTippedOccupationCodes(Optional<? extends List<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes) {
+            Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+            this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
+            return this;
+        }
+
         public JobsUpdateRequestBody build() {
 
             return new JobsUpdateRequestBody(
                 version, title, hireDate,
-                twoPercentShareholder, stateWcCovered, stateWcClassCode);
+                twoPercentShareholder, stateWcCovered, stateWcClassCode,
+                treasuryTippedOccupationCodes);
         }
 
     }

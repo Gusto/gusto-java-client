@@ -122,6 +122,13 @@ public class AchTransaction {
     @JsonProperty("description")
     private Optional<String> description;
 
+    /**
+     * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("ach_trace_identifier")
+    private JsonNullable<String> achTraceIdentifier;
+
     @JsonCreator
     public AchTransaction(
             @JsonProperty("uuid") String uuid,
@@ -137,7 +144,8 @@ public class AchTransaction {
             @JsonProperty("payment_event_check_date") Optional<String> paymentEventCheckDate,
             @JsonProperty("payment_date") Optional<String> paymentDate,
             @JsonProperty("amount") Optional<String> amount,
-            @JsonProperty("description") Optional<String> description) {
+            @JsonProperty("description") Optional<String> description,
+            @JsonProperty("ach_trace_identifier") JsonNullable<String> achTraceIdentifier) {
         Utils.checkNotNull(uuid, "uuid");
         Utils.checkNotNull(companyUuid, "companyUuid");
         Utils.checkNotNull(paymentEventType, "paymentEventType");
@@ -152,6 +160,7 @@ public class AchTransaction {
         Utils.checkNotNull(paymentDate, "paymentDate");
         Utils.checkNotNull(amount, "amount");
         Utils.checkNotNull(description, "description");
+        Utils.checkNotNull(achTraceIdentifier, "achTraceIdentifier");
         this.uuid = uuid;
         this.companyUuid = companyUuid;
         this.paymentEventType = paymentEventType;
@@ -166,6 +175,7 @@ public class AchTransaction {
         this.paymentDate = paymentDate;
         this.amount = amount;
         this.description = description;
+        this.achTraceIdentifier = achTraceIdentifier;
     }
     
     public AchTransaction(
@@ -174,7 +184,7 @@ public class AchTransaction {
             Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             JsonNullable.undefined(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -295,6 +305,14 @@ public class AchTransaction {
     @JsonIgnore
     public Optional<String> description() {
         return description;
+    }
+
+    /**
+     * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+     */
+    @JsonIgnore
+    public JsonNullable<String> achTraceIdentifier() {
+        return achTraceIdentifier;
     }
 
     public static Builder builder() {
@@ -564,6 +582,24 @@ public class AchTransaction {
         return this;
     }
 
+    /**
+     * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+     */
+    public AchTransaction withAchTraceIdentifier(String achTraceIdentifier) {
+        Utils.checkNotNull(achTraceIdentifier, "achTraceIdentifier");
+        this.achTraceIdentifier = JsonNullable.of(achTraceIdentifier);
+        return this;
+    }
+
+    /**
+     * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+     */
+    public AchTransaction withAchTraceIdentifier(JsonNullable<String> achTraceIdentifier) {
+        Utils.checkNotNull(achTraceIdentifier, "achTraceIdentifier");
+        this.achTraceIdentifier = achTraceIdentifier;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -587,7 +623,8 @@ public class AchTransaction {
             Utils.enhancedDeepEquals(this.paymentEventCheckDate, other.paymentEventCheckDate) &&
             Utils.enhancedDeepEquals(this.paymentDate, other.paymentDate) &&
             Utils.enhancedDeepEquals(this.amount, other.amount) &&
-            Utils.enhancedDeepEquals(this.description, other.description);
+            Utils.enhancedDeepEquals(this.description, other.description) &&
+            Utils.enhancedDeepEquals(this.achTraceIdentifier, other.achTraceIdentifier);
     }
     
     @Override
@@ -597,7 +634,7 @@ public class AchTransaction {
             paymentEventUuid, recipientType, recipientUuid,
             errorCode, transactionType, paymentStatus,
             paymentDirection, paymentEventCheckDate, paymentDate,
-            amount, description);
+            amount, description, achTraceIdentifier);
     }
     
     @Override
@@ -616,7 +653,8 @@ public class AchTransaction {
                 "paymentEventCheckDate", paymentEventCheckDate,
                 "paymentDate", paymentDate,
                 "amount", amount,
-                "description", description);
+                "description", description,
+                "achTraceIdentifier", achTraceIdentifier);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -649,6 +687,8 @@ public class AchTransaction {
         private Optional<String> amount = Optional.empty();
 
         private Optional<String> description = Optional.empty();
+
+        private JsonNullable<String> achTraceIdentifier = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -919,6 +959,25 @@ public class AchTransaction {
             return this;
         }
 
+
+        /**
+         * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+         */
+        public Builder achTraceIdentifier(String achTraceIdentifier) {
+            Utils.checkNotNull(achTraceIdentifier, "achTraceIdentifier");
+            this.achTraceIdentifier = JsonNullable.of(achTraceIdentifier);
+            return this;
+        }
+
+        /**
+         * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+         */
+        public Builder achTraceIdentifier(JsonNullable<String> achTraceIdentifier) {
+            Utils.checkNotNull(achTraceIdentifier, "achTraceIdentifier");
+            this.achTraceIdentifier = achTraceIdentifier;
+            return this;
+        }
+
         public AchTransaction build() {
 
             return new AchTransaction(
@@ -926,7 +985,7 @@ public class AchTransaction {
                 paymentEventUuid, recipientType, recipientUuid,
                 errorCode, transactionType, paymentStatus,
                 paymentDirection, paymentEventCheckDate, paymentDate,
-                amount, description);
+                amount, description, achTraceIdentifier);
         }
 
     }
