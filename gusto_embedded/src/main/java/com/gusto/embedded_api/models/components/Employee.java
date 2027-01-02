@@ -147,7 +147,10 @@ public class Employee {
     @JsonProperty("terminations")
     private Optional<? extends List<Termination>> terminations;
 
-
+    /**
+     * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+     * scope is included.
+     */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("garnishments")
     private Optional<? extends List<Garnishment>> garnishments;
@@ -555,6 +558,10 @@ public class Employee {
         return (Optional<List<Termination>>) terminations;
     }
 
+    /**
+     * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+     * scope is included.
+     */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<List<Garnishment>> garnishments() {
@@ -1005,6 +1012,10 @@ public class Employee {
         return this;
     }
 
+    /**
+     * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+     * scope is included.
+     */
     public Employee withGarnishments(List<Garnishment> garnishments) {
         Utils.checkNotNull(garnishments, "garnishments");
         this.garnishments = Optional.ofNullable(garnishments);
@@ -1012,6 +1023,10 @@ public class Employee {
     }
 
 
+    /**
+     * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+     * scope is included.
+     */
     public Employee withGarnishments(Optional<? extends List<Garnishment>> garnishments) {
         Utils.checkNotNull(garnishments, "garnishments");
         this.garnishments = garnishments;
@@ -1839,12 +1854,20 @@ public class Employee {
         }
 
 
+        /**
+         * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+         * scope is included.
+         */
         public Builder garnishments(List<Garnishment> garnishments) {
             Utils.checkNotNull(garnishments, "garnishments");
             this.garnishments = Optional.ofNullable(garnishments);
             return this;
         }
 
+        /**
+         * The employee's garnishments, including child support. Only returned when the `garnishments:read`
+         * scope is included.
+         */
         public Builder garnishments(Optional<? extends List<Garnishment>> garnishments) {
             Utils.checkNotNull(garnishments, "garnishments");
             this.garnishments = garnishments;

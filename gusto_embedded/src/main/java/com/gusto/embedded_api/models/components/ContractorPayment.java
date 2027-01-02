@@ -14,6 +14,7 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * ContractorPayment
@@ -32,7 +33,7 @@ public class ContractorPayment {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("contractor_uuid")
-    private Optional<String> contractorUuid;
+    private JsonNullable<String> contractorUuid;
 
     /**
      * The bonus amount in the payment.
@@ -114,7 +115,7 @@ public class ContractorPayment {
     @JsonCreator
     public ContractorPayment(
             @JsonProperty("uuid") String uuid,
-            @JsonProperty("contractor_uuid") Optional<String> contractorUuid,
+            @JsonProperty("contractor_uuid") JsonNullable<String> contractorUuid,
             @JsonProperty("bonus") Optional<String> bonus,
             @JsonProperty("date") Optional<String> date,
             @JsonProperty("hours") Optional<String> hours,
@@ -156,7 +157,7 @@ public class ContractorPayment {
     
     public ContractorPayment(
             String uuid) {
-        this(uuid, Optional.empty(), Optional.empty(),
+        this(uuid, JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
@@ -175,7 +176,7 @@ public class ContractorPayment {
      * The UUID of the contractor.
      */
     @JsonIgnore
-    public Optional<String> contractorUuid() {
+    public JsonNullable<String> contractorUuid() {
         return contractorUuid;
     }
 
@@ -289,15 +290,14 @@ public class ContractorPayment {
      */
     public ContractorPayment withContractorUuid(String contractorUuid) {
         Utils.checkNotNull(contractorUuid, "contractorUuid");
-        this.contractorUuid = Optional.ofNullable(contractorUuid);
+        this.contractorUuid = JsonNullable.of(contractorUuid);
         return this;
     }
-
 
     /**
      * The UUID of the contractor.
      */
-    public ContractorPayment withContractorUuid(Optional<String> contractorUuid) {
+    public ContractorPayment withContractorUuid(JsonNullable<String> contractorUuid) {
         Utils.checkNotNull(contractorUuid, "contractorUuid");
         this.contractorUuid = contractorUuid;
         return this;
@@ -570,7 +570,7 @@ public class ContractorPayment {
 
         private String uuid;
 
-        private Optional<String> contractorUuid = Optional.empty();
+        private JsonNullable<String> contractorUuid = JsonNullable.undefined();
 
         private Optional<String> bonus = Optional.empty();
 
@@ -614,14 +614,14 @@ public class ContractorPayment {
          */
         public Builder contractorUuid(String contractorUuid) {
             Utils.checkNotNull(contractorUuid, "contractorUuid");
-            this.contractorUuid = Optional.ofNullable(contractorUuid);
+            this.contractorUuid = JsonNullable.of(contractorUuid);
             return this;
         }
 
         /**
          * The UUID of the contractor.
          */
-        public Builder contractorUuid(Optional<String> contractorUuid) {
+        public Builder contractorUuid(JsonNullable<String> contractorUuid) {
             Utils.checkNotNull(contractorUuid, "contractorUuid");
             this.contractorUuid = contractorUuid;
             return this;

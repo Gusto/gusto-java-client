@@ -10,9 +10,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.gusto.embedded_api_v_2026_06_15.utils.Utils;
 import java.lang.Boolean;
+import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * EmbeddedTimeOffRequestPreview
@@ -53,6 +55,16 @@ public class EmbeddedTimeOffRequestPreview {
     private boolean allowNegativeBalance;
 
     /**
+     * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+     * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+     * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+     * for the company.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("negative_balance_limit_hours")
+    private JsonNullable<Long> negativeBalanceLimitHours;
+
+    /**
      * Whether the time off policy provides unlimited time off.
      */
     @JsonProperty("unlimited")
@@ -65,18 +77,21 @@ public class EmbeddedTimeOffRequestPreview {
             @JsonProperty("other_requested_hours") String otherRequestedHours,
             @JsonProperty("remaining_balance_hours") Optional<String> remainingBalanceHours,
             @JsonProperty("allow_negative_balance") boolean allowNegativeBalance,
+            @JsonProperty("negative_balance_limit_hours") JsonNullable<Long> negativeBalanceLimitHours,
             @JsonProperty("unlimited") boolean unlimited) {
         Utils.checkNotNull(balanceHours, "balanceHours");
         Utils.checkNotNull(thisRequestHours, "thisRequestHours");
         Utils.checkNotNull(otherRequestedHours, "otherRequestedHours");
         Utils.checkNotNull(remainingBalanceHours, "remainingBalanceHours");
         Utils.checkNotNull(allowNegativeBalance, "allowNegativeBalance");
+        Utils.checkNotNull(negativeBalanceLimitHours, "negativeBalanceLimitHours");
         Utils.checkNotNull(unlimited, "unlimited");
         this.balanceHours = balanceHours;
         this.thisRequestHours = thisRequestHours;
         this.otherRequestedHours = otherRequestedHours;
         this.remainingBalanceHours = remainingBalanceHours;
         this.allowNegativeBalance = allowNegativeBalance;
+        this.negativeBalanceLimitHours = negativeBalanceLimitHours;
         this.unlimited = unlimited;
     }
     
@@ -86,7 +101,8 @@ public class EmbeddedTimeOffRequestPreview {
             boolean allowNegativeBalance,
             boolean unlimited) {
         this(Optional.empty(), thisRequestHours, otherRequestedHours,
-            Optional.empty(), allowNegativeBalance, unlimited);
+            Optional.empty(), allowNegativeBalance, JsonNullable.undefined(),
+            unlimited);
     }
 
     /**
@@ -127,6 +143,17 @@ public class EmbeddedTimeOffRequestPreview {
     @JsonIgnore
     public boolean allowNegativeBalance() {
         return allowNegativeBalance;
+    }
+
+    /**
+     * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+     * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+     * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+     * for the company.
+     */
+    @JsonIgnore
+    public JsonNullable<Long> negativeBalanceLimitHours() {
+        return negativeBalanceLimitHours;
     }
 
     /**
@@ -208,6 +235,30 @@ public class EmbeddedTimeOffRequestPreview {
     }
 
     /**
+     * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+     * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+     * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+     * for the company.
+     */
+    public EmbeddedTimeOffRequestPreview withNegativeBalanceLimitHours(long negativeBalanceLimitHours) {
+        Utils.checkNotNull(negativeBalanceLimitHours, "negativeBalanceLimitHours");
+        this.negativeBalanceLimitHours = JsonNullable.of(negativeBalanceLimitHours);
+        return this;
+    }
+
+    /**
+     * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+     * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+     * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+     * for the company.
+     */
+    public EmbeddedTimeOffRequestPreview withNegativeBalanceLimitHours(JsonNullable<Long> negativeBalanceLimitHours) {
+        Utils.checkNotNull(negativeBalanceLimitHours, "negativeBalanceLimitHours");
+        this.negativeBalanceLimitHours = negativeBalanceLimitHours;
+        return this;
+    }
+
+    /**
      * Whether the time off policy provides unlimited time off.
      */
     public EmbeddedTimeOffRequestPreview withUnlimited(boolean unlimited) {
@@ -231,6 +282,7 @@ public class EmbeddedTimeOffRequestPreview {
             Utils.enhancedDeepEquals(this.otherRequestedHours, other.otherRequestedHours) &&
             Utils.enhancedDeepEquals(this.remainingBalanceHours, other.remainingBalanceHours) &&
             Utils.enhancedDeepEquals(this.allowNegativeBalance, other.allowNegativeBalance) &&
+            Utils.enhancedDeepEquals(this.negativeBalanceLimitHours, other.negativeBalanceLimitHours) &&
             Utils.enhancedDeepEquals(this.unlimited, other.unlimited);
     }
     
@@ -238,7 +290,8 @@ public class EmbeddedTimeOffRequestPreview {
     public int hashCode() {
         return Utils.enhancedHash(
             balanceHours, thisRequestHours, otherRequestedHours,
-            remainingBalanceHours, allowNegativeBalance, unlimited);
+            remainingBalanceHours, allowNegativeBalance, negativeBalanceLimitHours,
+            unlimited);
     }
     
     @Override
@@ -249,6 +302,7 @@ public class EmbeddedTimeOffRequestPreview {
                 "otherRequestedHours", otherRequestedHours,
                 "remainingBalanceHours", remainingBalanceHours,
                 "allowNegativeBalance", allowNegativeBalance,
+                "negativeBalanceLimitHours", negativeBalanceLimitHours,
                 "unlimited", unlimited);
     }
 
@@ -264,6 +318,8 @@ public class EmbeddedTimeOffRequestPreview {
         private Optional<String> remainingBalanceHours = Optional.empty();
 
         private Boolean allowNegativeBalance;
+
+        private JsonNullable<Long> negativeBalanceLimitHours = JsonNullable.undefined();
 
         private Boolean unlimited;
 
@@ -341,6 +397,31 @@ public class EmbeddedTimeOffRequestPreview {
 
 
         /**
+         * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+         * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+         * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+         * for the company.
+         */
+        public Builder negativeBalanceLimitHours(long negativeBalanceLimitHours) {
+            Utils.checkNotNull(negativeBalanceLimitHours, "negativeBalanceLimitHours");
+            this.negativeBalanceLimitHours = JsonNullable.of(negativeBalanceLimitHours);
+            return this;
+        }
+
+        /**
+         * How far below zero, in whole hours, the employee may request time off from this policy. For example,
+         * 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy
+         * does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced
+         * for the company.
+         */
+        public Builder negativeBalanceLimitHours(JsonNullable<Long> negativeBalanceLimitHours) {
+            Utils.checkNotNull(negativeBalanceLimitHours, "negativeBalanceLimitHours");
+            this.negativeBalanceLimitHours = negativeBalanceLimitHours;
+            return this;
+        }
+
+
+        /**
          * Whether the time off policy provides unlimited time off.
          */
         public Builder unlimited(boolean unlimited) {
@@ -353,7 +434,8 @@ public class EmbeddedTimeOffRequestPreview {
 
             return new EmbeddedTimeOffRequestPreview(
                 balanceHours, thisRequestHours, otherRequestedHours,
-                remainingBalanceHours, allowNegativeBalance, unlimited);
+                remainingBalanceHours, allowNegativeBalance, negativeBalanceLimitHours,
+                unlimited);
         }
 
     }
