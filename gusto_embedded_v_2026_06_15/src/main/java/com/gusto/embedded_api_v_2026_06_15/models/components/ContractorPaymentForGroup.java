@@ -34,7 +34,7 @@ public class ContractorPaymentForGroup {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("contractor_uuid")
-    private Optional<String> contractorUuid;
+    private JsonNullable<String> contractorUuid;
 
     /**
      * The bonus amount in the payment.
@@ -128,7 +128,7 @@ public class ContractorPaymentForGroup {
     @JsonCreator
     public ContractorPaymentForGroup(
             @JsonProperty("uuid") Optional<String> uuid,
-            @JsonProperty("contractor_uuid") Optional<String> contractorUuid,
+            @JsonProperty("contractor_uuid") JsonNullable<String> contractorUuid,
             @JsonProperty("bonus") Optional<String> bonus,
             @JsonProperty("hours") Optional<String> hours,
             @JsonProperty("payment_method") Optional<? extends ContractorPaymentForGroupPaymentMethod> paymentMethod,
@@ -172,7 +172,7 @@ public class ContractorPaymentForGroup {
     }
     
     public ContractorPaymentForGroup() {
-        this(Optional.empty(), Optional.empty(), Optional.empty(),
+        this(Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
@@ -191,7 +191,7 @@ public class ContractorPaymentForGroup {
      * The UUID of the contractor.
      */
     @JsonIgnore
-    public Optional<String> contractorUuid() {
+    public JsonNullable<String> contractorUuid() {
         return contractorUuid;
     }
 
@@ -328,15 +328,14 @@ public class ContractorPaymentForGroup {
      */
     public ContractorPaymentForGroup withContractorUuid(String contractorUuid) {
         Utils.checkNotNull(contractorUuid, "contractorUuid");
-        this.contractorUuid = Optional.ofNullable(contractorUuid);
+        this.contractorUuid = JsonNullable.of(contractorUuid);
         return this;
     }
-
 
     /**
      * The UUID of the contractor.
      */
-    public ContractorPaymentForGroup withContractorUuid(Optional<String> contractorUuid) {
+    public ContractorPaymentForGroup withContractorUuid(JsonNullable<String> contractorUuid) {
         Utils.checkNotNull(contractorUuid, "contractorUuid");
         this.contractorUuid = contractorUuid;
         return this;
@@ -638,7 +637,7 @@ public class ContractorPaymentForGroup {
 
         private Optional<String> uuid = Optional.empty();
 
-        private Optional<String> contractorUuid = Optional.empty();
+        private JsonNullable<String> contractorUuid = JsonNullable.undefined();
 
         private Optional<String> bonus = Optional.empty();
 
@@ -693,14 +692,14 @@ public class ContractorPaymentForGroup {
          */
         public Builder contractorUuid(String contractorUuid) {
             Utils.checkNotNull(contractorUuid, "contractorUuid");
-            this.contractorUuid = Optional.ofNullable(contractorUuid);
+            this.contractorUuid = JsonNullable.of(contractorUuid);
             return this;
         }
 
         /**
          * The UUID of the contractor.
          */
-        public Builder contractorUuid(Optional<String> contractorUuid) {
+        public Builder contractorUuid(JsonNullable<String> contractorUuid) {
             Utils.checkNotNull(contractorUuid, "contractorUuid");
             this.contractorUuid = contractorUuid;
             return this;

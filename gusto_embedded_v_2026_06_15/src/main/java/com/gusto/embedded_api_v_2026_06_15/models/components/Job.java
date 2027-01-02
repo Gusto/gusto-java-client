@@ -86,12 +86,12 @@ public class Job {
     private JsonNullable<String> paymentUnit;
 
     /**
-     * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-     * scope.
+     * The UUID of the current active compensation record for this job. Null when the job has no current
+     * compensation. Requires the `compensations:read` scope.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("current_compensation_uuid")
-    private Optional<String> currentCompensationUuid;
+    private JsonNullable<String> currentCompensationUuid;
 
     /**
      * Whether the employee owns at least 2% of the company.
@@ -116,6 +116,17 @@ public class Job {
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("state_wc_class_code")
     private JsonNullable<String> stateWcClassCode;
+
+    /**
+     * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+     * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+     * 
+     * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+     * the job has no current or scheduled code.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("treasury_tipped_occupation_codes")
+    private Optional<? extends List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes;
 
     /**
      * The compensation history for this job, including pay rate, payment unit, FLSA status, and effective
@@ -149,10 +160,11 @@ public class Job {
             @JsonProperty("primary") Optional<Boolean> primary,
             @JsonProperty("rate") Optional<String> rate,
             @JsonProperty("payment_unit") JsonNullable<String> paymentUnit,
-            @JsonProperty("current_compensation_uuid") Optional<String> currentCompensationUuid,
+            @JsonProperty("current_compensation_uuid") JsonNullable<String> currentCompensationUuid,
             @JsonProperty("two_percent_shareholder") Optional<Boolean> twoPercentShareholder,
             @JsonProperty("state_wc_covered") JsonNullable<Boolean> stateWcCovered,
             @JsonProperty("state_wc_class_code") JsonNullable<String> stateWcClassCode,
+            @JsonProperty("treasury_tipped_occupation_codes") Optional<? extends List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes,
             @JsonProperty("compensations") Optional<? extends List<Compensation>> compensations,
             @JsonProperty("location_uuid") Optional<String> locationUuid,
             @JsonProperty("location") Optional<? extends Location> location) {
@@ -168,6 +180,7 @@ public class Job {
         Utils.checkNotNull(twoPercentShareholder, "twoPercentShareholder");
         Utils.checkNotNull(stateWcCovered, "stateWcCovered");
         Utils.checkNotNull(stateWcClassCode, "stateWcClassCode");
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
         Utils.checkNotNull(compensations, "compensations");
         Utils.checkNotNull(locationUuid, "locationUuid");
         Utils.checkNotNull(location, "location");
@@ -183,6 +196,7 @@ public class Job {
         this.twoPercentShareholder = twoPercentShareholder;
         this.stateWcCovered = stateWcCovered;
         this.stateWcClassCode = stateWcClassCode;
+        this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
         this.compensations = compensations;
         this.locationUuid = locationUuid;
         this.location = location;
@@ -192,9 +206,10 @@ public class Job {
             String uuid) {
         this(uuid, Optional.empty(), Optional.empty(),
             Optional.empty(), JsonNullable.undefined(), Optional.empty(),
-            Optional.empty(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -267,11 +282,11 @@ public class Job {
     }
 
     /**
-     * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-     * scope.
+     * The UUID of the current active compensation record for this job. Null when the job has no current
+     * compensation. Requires the `compensations:read` scope.
      */
     @JsonIgnore
-    public Optional<String> currentCompensationUuid() {
+    public JsonNullable<String> currentCompensationUuid() {
         return currentCompensationUuid;
     }
 
@@ -300,6 +315,19 @@ public class Job {
     @JsonIgnore
     public JsonNullable<String> stateWcClassCode() {
         return stateWcClassCode;
+    }
+
+    /**
+     * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+     * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+     * 
+     * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+     * the job has no current or scheduled code.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes() {
+        return (Optional<List<TreasuryTippedOccupationCodes>>) treasuryTippedOccupationCodes;
     }
 
     /**
@@ -485,21 +513,20 @@ public class Job {
     }
 
     /**
-     * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-     * scope.
+     * The UUID of the current active compensation record for this job. Null when the job has no current
+     * compensation. Requires the `compensations:read` scope.
      */
     public Job withCurrentCompensationUuid(String currentCompensationUuid) {
         Utils.checkNotNull(currentCompensationUuid, "currentCompensationUuid");
-        this.currentCompensationUuid = Optional.ofNullable(currentCompensationUuid);
+        this.currentCompensationUuid = JsonNullable.of(currentCompensationUuid);
         return this;
     }
 
-
     /**
-     * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-     * scope.
+     * The UUID of the current active compensation record for this job. Null when the job has no current
+     * compensation. Requires the `compensations:read` scope.
      */
-    public Job withCurrentCompensationUuid(Optional<String> currentCompensationUuid) {
+    public Job withCurrentCompensationUuid(JsonNullable<String> currentCompensationUuid) {
         Utils.checkNotNull(currentCompensationUuid, "currentCompensationUuid");
         this.currentCompensationUuid = currentCompensationUuid;
         return this;
@@ -563,6 +590,33 @@ public class Job {
     public Job withStateWcClassCode(JsonNullable<String> stateWcClassCode) {
         Utils.checkNotNull(stateWcClassCode, "stateWcClassCode");
         this.stateWcClassCode = stateWcClassCode;
+        return this;
+    }
+
+    /**
+     * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+     * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+     * 
+     * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+     * the job has no current or scheduled code.
+     */
+    public Job withTreasuryTippedOccupationCodes(List<TreasuryTippedOccupationCodes> treasuryTippedOccupationCodes) {
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+        this.treasuryTippedOccupationCodes = Optional.ofNullable(treasuryTippedOccupationCodes);
+        return this;
+    }
+
+
+    /**
+     * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+     * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+     * 
+     * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+     * the job has no current or scheduled code.
+     */
+    public Job withTreasuryTippedOccupationCodes(Optional<? extends List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes) {
+        Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+        this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
         return this;
     }
 
@@ -647,6 +701,7 @@ public class Job {
             Utils.enhancedDeepEquals(this.twoPercentShareholder, other.twoPercentShareholder) &&
             Utils.enhancedDeepEquals(this.stateWcCovered, other.stateWcCovered) &&
             Utils.enhancedDeepEquals(this.stateWcClassCode, other.stateWcClassCode) &&
+            Utils.enhancedDeepEquals(this.treasuryTippedOccupationCodes, other.treasuryTippedOccupationCodes) &&
             Utils.enhancedDeepEquals(this.compensations, other.compensations) &&
             Utils.enhancedDeepEquals(this.locationUuid, other.locationUuid) &&
             Utils.enhancedDeepEquals(this.location, other.location);
@@ -659,7 +714,8 @@ public class Job {
             hireDate, title, primary,
             rate, paymentUnit, currentCompensationUuid,
             twoPercentShareholder, stateWcCovered, stateWcClassCode,
-            compensations, locationUuid, location);
+            treasuryTippedOccupationCodes, compensations, locationUuid,
+            location);
     }
     
     @Override
@@ -677,6 +733,7 @@ public class Job {
                 "twoPercentShareholder", twoPercentShareholder,
                 "stateWcCovered", stateWcCovered,
                 "stateWcClassCode", stateWcClassCode,
+                "treasuryTippedOccupationCodes", treasuryTippedOccupationCodes,
                 "compensations", compensations,
                 "locationUuid", locationUuid,
                 "location", location);
@@ -701,13 +758,15 @@ public class Job {
 
         private JsonNullable<String> paymentUnit = JsonNullable.undefined();
 
-        private Optional<String> currentCompensationUuid = Optional.empty();
+        private JsonNullable<String> currentCompensationUuid = JsonNullable.undefined();
 
         private Optional<Boolean> twoPercentShareholder = Optional.empty();
 
         private JsonNullable<Boolean> stateWcCovered = JsonNullable.undefined();
 
         private JsonNullable<String> stateWcClassCode = JsonNullable.undefined();
+
+        private Optional<? extends List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes = Optional.empty();
 
         private Optional<? extends List<Compensation>> compensations = Optional.empty();
 
@@ -874,20 +933,20 @@ public class Job {
 
 
         /**
-         * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-         * scope.
+         * The UUID of the current active compensation record for this job. Null when the job has no current
+         * compensation. Requires the `compensations:read` scope.
          */
         public Builder currentCompensationUuid(String currentCompensationUuid) {
             Utils.checkNotNull(currentCompensationUuid, "currentCompensationUuid");
-            this.currentCompensationUuid = Optional.ofNullable(currentCompensationUuid);
+            this.currentCompensationUuid = JsonNullable.of(currentCompensationUuid);
             return this;
         }
 
         /**
-         * The UUID of the current active compensation record for this job. Requires the `compensations:read`
-         * scope.
+         * The UUID of the current active compensation record for this job. Null when the job has no current
+         * compensation. Requires the `compensations:read` scope.
          */
-        public Builder currentCompensationUuid(Optional<String> currentCompensationUuid) {
+        public Builder currentCompensationUuid(JsonNullable<String> currentCompensationUuid) {
             Utils.checkNotNull(currentCompensationUuid, "currentCompensationUuid");
             this.currentCompensationUuid = currentCompensationUuid;
             return this;
@@ -953,6 +1012,33 @@ public class Job {
         public Builder stateWcClassCode(JsonNullable<String> stateWcClassCode) {
             Utils.checkNotNull(stateWcClassCode, "stateWcClassCode");
             this.stateWcClassCode = stateWcClassCode;
+            return this;
+        }
+
+
+        /**
+         * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+         * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+         * 
+         * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+         * the job has no current or scheduled code.
+         */
+        public Builder treasuryTippedOccupationCodes(List<TreasuryTippedOccupationCodes> treasuryTippedOccupationCodes) {
+            Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+            this.treasuryTippedOccupationCodes = Optional.ofNullable(treasuryTippedOccupationCodes);
+            return this;
+        }
+
+        /**
+         * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an
+         * effective_date. The first entry is in effect today only if its effective_date is today or earlier.
+         * 
+         * <p>Every other entry is scheduled to take effect on its future effective_date. The list is empty when
+         * the job has no current or scheduled code.
+         */
+        public Builder treasuryTippedOccupationCodes(Optional<? extends List<TreasuryTippedOccupationCodes>> treasuryTippedOccupationCodes) {
+            Utils.checkNotNull(treasuryTippedOccupationCodes, "treasuryTippedOccupationCodes");
+            this.treasuryTippedOccupationCodes = treasuryTippedOccupationCodes;
             return this;
         }
 
@@ -1025,7 +1111,8 @@ public class Job {
                 hireDate, title, primary,
                 rate, paymentUnit, currentCompensationUuid,
                 twoPercentShareholder, stateWcCovered, stateWcClassCode,
-                compensations, locationUuid, location);
+                treasuryTippedOccupationCodes, compensations, locationUuid,
+                location);
         }
 
 
